@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attitude · dashboard</title>
+  <link rel="stylesheet" href="css\style.css">
+</head>
+<body class="dashboard-page">
+
+  <nav class="dashboard-nav slide-down">
+    <div class="nav-brand">
+      <h2>ATLITUDE</h2>
+      <span>dashboard</span>
+    </div>
+    <button id="logoutBtn" class="logout-btn">↺ logout</button>
+  </nav>
+
+  <main class="dashboard-main">
+    <!-- welcome card -->
+    <div class="welcome-card fade-in">
+      <h3>hello, <span id="userNameDisplay">friend</span> 👋</h3>
+      <p>here's your cycle overview</p>
+    </div>
+
+    <!-- stat cards with gradient -->
+    <div class="stats-grid">
+      <div class="stat-card gradient-1 slide-up">
+        <span class="stat-label">next period</span>
+        <span class="stat-value">in 4 days</span>
+        <div class="stat-note">estimated 24–28 Mar</div>
+      </div>
+      <div class="stat-card gradient-2 slide-up" style="animation-delay: 0.1s">
+        <span class="stat-label">cycle day</span>
+        <span class="stat-value">day 12</span>
+        <div class="stat-note">follicular phase</div>
+      </div>
+      <div class="stat-card gradient-3 slide-up" style="animation-delay: 0.2s">
+        <span class="stat-label">fertility window</span>
+        <span class="stat-value">low</span>
+        <div class="stat-note">next in 5 days</div>
+      </div>
+      <div class="stat-card gradient-4 slide-up" style="animation-delay: 0.3s">
+        <span class="stat-label">mood log</span>
+        <span class="stat-value">✨ calm</span>
+        <div class="stat-note">based on your entries</div>
+      </div>
+    </div>
+
+    <!-- extra card: calendar preview / tip -->
+    <div class="insight-card glass">
+      <span class="tip">🌸 cycle tip</span>
+      <p>stay hydrated — it helps with bloating and energy.</p>
+      <div class="mini-calendar">
+        <span>📆 23 Mar – 29 Mar</span>
+      </div>
+    </div>
+  </main>
+
+  <script src="js\script.js"></script>
+  <script>
+    // dashboard specific: load user and protect route
+    (function() {
+      const currentUser = localStorage.getItem('attitude_current_user');
+      if (!currentUser) {
+        window.location.href = 'login.html';
+        return;
+      }
+      try {
+        const user = JSON.parse(currentUser);
+        const nameSpan = document.getElementById('userNameDisplay');
+        if (nameSpan) nameSpan.textContent = user.name || 'friend';
+      } catch (e) {}
+    })();
+
+    document.getElementById('logoutBtn')?.addEventListener('click', function() {
+      localStorage.removeItem('attitude_current_user');
+      window.location.href = 'login.html';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,393 @@
+/* style.css — attitude palette with Poppins font (bolder auth texts) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+:root {
+  --soft-pink: #FFE5F1;
+  --aqua-cyan: #87F5F5;
+  --deep-purple: #7226FF;
+  --magenta: #F042FF;
+  --night-blue: #160078;
+  --midnight: #010030;
+  --glass-white: rgba(255, 255, 255, 0.3);
+  --glass-border: rgba(255, 229, 241, 0.6);
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(145deg, var(--soft-pink), #ffe0ef 40%, #d9bbff 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  transition: background 0.3s ease;
+}
+
+/* ---------- auth pages (register / login) ---------- */
+.auth-page {
+  padding: 1.5rem;
+}
+
+.auth-card {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 229, 241, 0.7);
+  border-radius: 2.5rem;
+  padding: 2.8rem 2.5rem;
+  width: 100%;
+  max-width: 460px;
+  box-shadow: 0 30px 50px rgba(114, 38, 255, 0.15), 0 10px 25px rgba(1, 0, 48, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.4s;
+}
+
+.auth-card:hover {
+  box-shadow: 0 40px 70px rgba(240, 66, 255, 0.25), 0 15px 30px rgba(1, 0, 48, 0.3);
+}
+
+.brand h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  background: linear-gradient(145deg, var(--deep-purple), var(--magenta), #ff9cef);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.2rem;
+  line-height: 1;
+}
+
+.brand span {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--night-blue);
+  opacity: 0.8;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: 2rem;
+  font-weight: 600; /* increased from 500 */
+  margin: 2rem 0 1.5rem 0;
+  color: var(--midnight);
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+}
+
+.input-group label {
+  font-size: 0.9rem;
+  font-weight: 600; /* increased from 500 */
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--deep-purple);
+  opacity: 0.9;
+}
+
+.input-group input {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(240, 66, 255, 0.3);
+  border-radius: 3rem;
+  padding: 1rem 1.6rem;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.2s ease;
+  color: var(--midnight);
+  font-weight: 500; /* increased from 400 */
+}
+
+.input-group input:focus {
+  border-color: var(--magenta);
+  background: white;
+  box-shadow: 0 0 0 4px rgba(240, 66, 255, 0.2);
+}
+
+.gradient-btn {
+  background: linear-gradient(115deg, var(--magenta), var(--deep-purple));
+  border: none;
+  border-radius: 3rem;
+  padding: 1.1rem 1.8rem;
+  width: 100%;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 8px 20px rgba(114, 38, 255, 0.4);
+  margin-top: 1rem;
+  letter-spacing: 0.5px;
+}
+
+.gradient-btn:hover {
+  transform: scale(1.02) translateY(-4px);
+  box-shadow: 0 18px 30px rgba(240, 66, 255, 0.5);
+  background: linear-gradient(115deg, var(--deep-purple), #b200ff);
+}
+
+.switch-link {
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 1rem;
+  color: var(--night-blue);
+  font-weight: 500; /* added for consistency */
+}
+
+.switch-link a {
+  color: var(--magenta);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 2px solid var(--soft-pink);
+  transition: border-color 0.2s;
+}
+
+.switch-link a:hover {
+  border-bottom-color: var(--magenta);
+}
+
+.footer-note {
+  margin-top: 2.5rem;
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--night-blue);
+  opacity: 0.6;
+  letter-spacing: 0.5px;
+  font-weight: 400; /* explicit regular weight */
+}
+
+/* ---------- dashboard ---------- */
+.dashboard-page {
+  display: block;
+  background: linear-gradient(125deg, #FFE5F1, #f0ddff, #c2f0ff);
+  padding: 0;
+}
+
+.dashboard-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 2.5rem;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 229, 241, 0.8);
+}
+
+.nav-brand h2 {
+  margin: 0;
+  font-size: 2.2rem;
+  background: linear-gradient(145deg, #7226FF, #F042FF, #87F5F5);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 700;
+}
+
+.nav-brand span {
+  font-size: 0.75rem;
+  color: #160078;
+  margin-left: 0.6rem;
+  opacity: 0.7;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.logout-btn {
+  background: transparent;
+  border: 2px solid #7226FF;
+  border-radius: 3rem;
+  padding: 0.6rem 1.8rem;
+  font-weight: 600;
+  color: #7226FF;
+  cursor: pointer;
+  transition: 0.2s;
+  font-size: 1rem;
+  backdrop-filter: blur(4px);
+}
+
+.logout-btn:hover {
+  background: #7226FF;
+  color: white;
+  border-color: #7226FF;
+  transform: scale(0.97);
+}
+
+.dashboard-main {
+  max-width: 1300px;
+  margin: 2rem auto;
+  padding: 0 2rem;
+}
+
+.welcome-card {
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(12px);
+  border-radius: 2.5rem;
+  padding: 2.2rem 2.5rem;
+  margin-bottom: 3rem;
+  border: 1px solid rgba(255,255,255,0.7);
+  box-shadow: 0 10px 30px rgba(114,38,255,0.15);
+}
+
+.welcome-card h3 {
+  font-size: 2.2rem;
+  font-weight: 500;
+  color: #010030;
+}
+
+.welcome-card p {
+  color: #160078;
+  opacity: 0.8;
+  margin-top: 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.stat-card {
+  border-radius: 2.2rem;
+  padding: 2.2rem 1.8rem;
+  backdrop-filter: blur(8px);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+  border: 1px solid rgba(255,255,255,0.6);
+}
+
+.stat-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 25px 40px rgba(240,66,FF,0.3);
+}
+
+.stat-label {
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  opacity: 0.9;
+  margin-bottom: 0.7rem;
+  font-weight: 400;
+}
+
+.stat-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.stat-note {
+  font-size: 0.9rem;
+  margin-top: 1.2rem;
+  opacity: 0.9;
+  border-top: 1px dashed rgba(255,255,255,0.3);
+  padding-top: 0.8rem;
+  font-weight: 400;
+}
+
+/* gradient cards using full palette */
+.gradient-1 {
+  background: linear-gradient(145deg, #F042FF, #7226FF);
+}
+.gradient-2 {
+  background: linear-gradient(145deg, #87F5F5, #7226FF);
+}
+.gradient-3 {
+  background: linear-gradient(145deg, #FFE5F1, #F042FF);
+  color: #010030;
+}
+.gradient-4 {
+  background: linear-gradient(145deg, #160078, #010030);
+}
+
+.insight-card {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(16px);
+  border-radius: 2.5rem;
+  padding: 2rem 2.5rem;
+  border: 1px solid rgba(255,255,255,0.8);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.tip {
+  background: #7226FF;
+  color: white;
+  padding: 0.4rem 1.4rem;
+  border-radius: 3rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 10px rgba(114,38,255,0.3);
+}
+
+.mini-calendar {
+  background: rgba(255,255,255,0.7);
+  border-radius: 3rem;
+  padding: 0.7rem 1.8rem;
+  font-weight: 500;
+  color: #160078;
+  border: 1px solid white;
+}
+
+/* ---------- animations & transitions ---------- */
+.fade-in {
+  animation: fadeIn 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.slide-down {
+  animation: slideDown 0.4s ease-out;
+}
+
+@keyframes slideDown {
+  0% { opacity: 0; transform: translateY(-20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.slide-up {
+  animation: slideUp 0.4s ease-out forwards;
+  opacity: 0;
+}
+
+@keyframes slideUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* interactive focus / input transitions */
+input, button {
+  transition: all 0.2s ease;
+}
+
+/* responsive */
+@media (max-width: 600px) {
+  .auth-card { padding: 2rem 1.5rem; }
+  .dashboard-nav { padding: 1rem 1.5rem; }
+  .stats-grid { grid-template-columns: 1fr; }
+  .welcome-card h3 { font-size: 1.8rem; }
+  .brand h1 { font-size: 2.4rem; }
+}

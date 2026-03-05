@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attitude · register</title>
+  <link rel="stylesheet" href="css\style.css">
+</head>
+<body class="auth-page">
+
+  <div class="auth-card fade-in">
+    <div class="brand">
+      <h1>ATLITUDE</h1>
+      <span>cycle aware</span>
+    </div>
+
+    <h2>create account</h2>
+    <form id="registerForm">
+      <div class="input-group">
+        <label for="name">full name</label>
+        <input type="text" id="name" placeholder="you" autocomplete="off">
+      </div>
+      <div class="input-group">
+        <label for="email">email</label>
+        <input type="email" id="email" placeholder="hello@attitude.co.uk">
+      </div>
+      <div class="input-group">
+        <label for="password">password</label>
+        <input type="password" id="password" placeholder="••••••••">
+      </div>
+      <div class="input-group">
+        <label for="confirm">confirm password</label>
+        <input type="password" id="confirm" placeholder="same as above">
+      </div>
+      <button type="submit" class="gradient-btn">register →</button>
+      <p class="switch-link">already have an account? <a href="login.html">log in</a></p>
+    </form>
+    <div class="footer-note">@attitudecreative | attitudecreative.co.uk</div>
+  </div>
+
+  <script src="js\script.js"></script>
+  <!-- inline check to prevent form submit if script not ready (but script handles it) -->
+  <script>
+    document.getElementById('registerForm')?.addEventListener('submit', function(e) {
+      e.preventDefault(); // double prevention
+      if (typeof window.handleRegister === 'function') {
+        window.handleRegister(e);
+      } else {
+        // fallback – wait for script
+        console.warn('register handler not yet loaded');
+      }
+    });
+  </script>
+</body>
+</html>

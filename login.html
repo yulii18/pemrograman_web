@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attitude · login</title>
+  <link rel="stylesheet" href="css\style.css">
+</head>
+<body class="auth-page">
+
+  <div class="auth-card fade-in">
+    <div class="brand">
+      <h1>ATLITUDE</h1>
+      <span>cycle aware</span>
+    </div>
+
+    <h2>welcome back</h2>
+    <form id="loginForm">
+      <div class="input-group">
+        <label for="email">email</label>
+        <input type="email" id="email" placeholder="hello@attitude.co.uk">
+      </div>
+      <div class="input-group">
+        <label for="password">password</label>
+        <input type="password" id="password" placeholder="••••••••">
+      </div>
+      <button type="submit" class="gradient-btn">log in →</button>
+      <p class="switch-link">no account? <a href="register.html">register here</a></p>
+    </form>
+    <div class="footer-note">@attitudecreative | attitudecreative.co.uk</div>
+  </div>
+
+  <script src="js\script.js"></script>
+  <script>
+    document.getElementById('loginForm')?.addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (typeof window.handleLogin === 'function') {
+        window.handleLogin(e);
+      }
+    });
+  </script>
+</body>
+</html>
